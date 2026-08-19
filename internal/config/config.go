@@ -125,6 +125,11 @@ func (c Config) validate() error {
 	if c.Database.MinConns < 0 || c.Database.MinConns > c.Database.MaxConns {
 		return errors.New("DB_MIN_CONNS must be between zero and DB_MAX_CONNS")
 	}
+	switch c.LogLevel {
+	case "debug", "info", "warn", "error":
+	default:
+		return errors.New("LOG_LEVEL must be one of debug, info, warn, or error")
+	}
 	return nil
 }
 
